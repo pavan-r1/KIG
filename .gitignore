@@ -39,15 +39,8 @@ wheels/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
-init_db.py
 
-# ==========================================
-# Uploaded Farmer Documents & Local Storage
-# ==========================================
-services/api/uploads/
-services/api/storage/
-uploads/
-storage/
+
 
 # ==========================================
 # Node.js & React/Vite Frontend (apps/web)
