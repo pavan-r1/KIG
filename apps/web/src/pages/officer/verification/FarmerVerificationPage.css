@@ -1,0 +1,27 @@
+.farmer-verification-actions { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+.farmer-verification-actions button, .farmer-verification-confirm { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #cdd9ce; border-radius: 10px; padding: 10px 14px; color: #143c2c; background: #fffdf7; font: inherit; font-weight: 650; cursor: pointer; }
+.farmer-verification-actions button:disabled, .farmer-verification-confirm:disabled { opacity: .6; cursor: wait; }
+.farmer-verification-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+.farmer-verification-card { padding: 20px; border: 1px solid #e9e1d1; border-radius: 16px; background: #fffdf7; }
+.farmer-verification-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.farmer-verification-card-head div > span { color: #8b744b; font-size: 10px; font-weight: 750; letter-spacing: .1em; }
+.farmer-verification-card h2 { margin: 6px 0 16px; color: #123c2d; font-size: 20px; }
+.farmer-verification-pending { border-radius: 99px; padding: 5px 9px; color: #795114; background: #f8edcf; font-size: 11px; font-weight: 700; }
+.farmer-verification-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; }
+.farmer-verification-card dl div { min-width: 0; }
+.farmer-verification-card dt { color: #72796f; font-size: 11px; }
+.farmer-verification-card dd { margin: 3px 0 0; color: #263c30; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.farmer-verification-confirm { border-color: #184c36; color: white; background: #12432f; }
+.farmer-verification-empty { display: flex; align-items: center; gap: 10px; padding: 22px; color: #627066; border: 1px solid #e9e1d1; border-radius: 14px; background: #fffdf7; }
+.farmer-verification-empty p { margin: 0; }
+.farmer-verification-alert { padding: 12px 14px; border-radius: 9px; }
+.farmer-verification-alert.error { color: #812e22; background: #fbeae5; }
+.farmer-verification-alert.success { color: #20573b; background: #e8f2e7; }
+.farmer-verification-land { margin: 14px 0; padding: 12px; border: 1px solid #e5e7dd; border-radius: 9px; background: #f9faf6; }
+.farmer-verification-land > strong, .farmer-verification-land > small { display: block; }
+.farmer-verification-land > strong { color: #214c36; font-size: 13px; text-transform: capitalize; }
+.farmer-verification-land > small { margin-top: 5px; color: #68746a; font-size: 11px; }
+.farmer-verification-land ul { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.farmer-verification-land li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; }
+.farmer-verification-land li span { color: #56665b; text-transform: capitalize; }
+.farmer-verification-land li button { border: 0; padding: 0; color: #20583b; background: none; font: inherit; text-decoration: underline; cursor: pointer; overflow-wrap: anywhere; }

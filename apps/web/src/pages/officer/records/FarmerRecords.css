@@ -1,0 +1,27 @@
+﻿.records-panel {
+  background: #fffdf7;
+  border: 1px solid #e9e1d1;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.records-error {
+  color: #a32626;
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.records-table th,
+.records-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #ece5d6;
+}
+
+.records-table th {
+  color: #103d2d;
+  font-weight: 700;
+}

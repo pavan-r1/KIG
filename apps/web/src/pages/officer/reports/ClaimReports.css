@@ -1,0 +1,21 @@
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.report-card, .report-chart {
+  background: #fffdf7;
+  border: 1px solid #e9e1d1;
+  border-radius: 16px;
+  padding: 22px;
+}
+.report-card { display: flex; flex-direction: column; gap: 8px; }
+.report-card span { color: #6c746b; font-size: 14px; }
+.report-card strong { color: #103d2d; font-size: 26px; }
+.reports-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.report-chart h2 { margin: 0 0 18px; color: #103d2d; font-size: 18px; }
+.report-bar-row { display: grid; grid-template-columns: minmax(80px, 1fr) 2fr 44px; gap: 12px; align-items: center; margin: 14px 0; color: #47574e; text-transform: capitalize; }
+.report-bar-track { height: 12px; border-radius: 99px; background: #eee8db; overflow: hidden; }
+.report-bar-fill { height: 100%; border-radius: inherit; background: #1e6b4d; transition: width .25s ease; }
+.report-bar-row strong { text-align: right; color: #103d2d; }

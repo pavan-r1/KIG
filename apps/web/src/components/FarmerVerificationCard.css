@@ -1,0 +1,13 @@
+.fd-verification-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0; padding: 14px 17px; border: 1px solid #e6d8ad; border-radius: 13px; background: #fffaf0; }
+.fd-verification-card>div:first-child { display: flex; align-items: center; gap: 12px; }
+.fd-verification-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 10px; color: #825e1b; background: #f4ebcf; }
+.fd-verification-card h3 { margin: 0 0 4px; color: #183d2d; font-size: 14px; }
+.fd-verification-card p { margin: 0; color: #6d746b; font-size: 12px; line-height: 1.45; }
+.fd-verification-card>button, .fd-verification-card form button { border: 0; border-radius: 8px; padding: 10px 13px; color: white; background: #174432; font: inherit; font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.fd-verification-card button:disabled { opacity: .6; cursor: wait; }
+.fd-verification-card form { display: flex; gap: 8px; }
+.fd-verification-card input { width: 120px; border: 1px solid #d5d8ce; border-radius: 8px; padding: 9px 10px; font: inherit; }
+.fd-verification-card .fd-verification-success, .fd-verification-card .fd-verification-error { display: flex; align-items: center; gap: 6px; }
+.fd-verification-card .fd-verification-success { color: #286241; }
+.fd-verification-card .fd-verification-error { color: #9a3f2d; }
+@media (max-width: 650px) { .fd-verification-card { align-items: flex-start; flex-direction: column; } .fd-verification-card>button { margin-left: 50px; } }

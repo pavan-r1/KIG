@@ -1,0 +1,301 @@
+﻿.mandi-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mandi-notice {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fffdf7;
+  border: 1px solid #d6a84f;
+  color: #485249;
+  font-size: 14px;
+}
+
+.mandi-panel {
+  background: #fffdf7;
+  border: 1px solid #e9e1d1;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.mandi-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.mandi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mandi-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #103d2d;
+}
+
+.mandi-select,
+.mandi-search {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dfd7c6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1b2820;
+  font-size: 14px;
+}
+
+.mandi-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mandi-search-icon {
+  position: absolute;
+  left: 11px;
+  color: #667168;
+  pointer-events: none;
+}
+
+.mandi-search-wrap .mandi-search {
+  padding-left: 34px;
+}
+
+.mandi-commodity-search {
+  width: 100%;
+  gap: 6px;
+}
+
+.mandi-commodity-search input {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #dfd7c6;
+  border-radius: 9px;
+  background: #fff;
+  color: #1b2820;
+  font-size: 13px;
+}
+
+.mandi-commodity-search button {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid #1e6245;
+  border-radius: 9px;
+  background: #1e6245;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mandi-commodity-search button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.mandi-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #dfd7c6;
+  background: #f6f0e3;
+  color: #103d2d;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mandi-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.mandi-kpi-card {
+  background: #fffdf7;
+  border: 1px solid #e9e1d1;
+  border-left: 4px solid #2a6f4e;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mandi-kpi-card.accent-green {
+  border-left-color: #103d2d;
+}
+
+.mandi-kpi-card.accent-terracotta {
+  border-left-color: #a64b2a;
+}
+
+.mandi-kpi-card.accent-gold {
+  border-left-color: #d6a84f;
+}
+
+.mandi-kpi-card span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #667168;
+  letter-spacing: 0.04em;
+}
+
+.mandi-kpi-card strong {
+  font-size: 24px;
+  color: #103d2d;
+}
+
+.mandi-kpi-card strong.mandi-kpi-date {
+  font-size: 18px;
+}
+
+.mandi-kpi-card small {
+  font-size: 12px;
+  color: #667168;
+}
+
+.mandi-kpi-card small.trend-up {
+  color: #1b6b43;
+  font-weight: 600;
+}
+
+.mandi-kpi-card small.trend-down {
+  color: #a63a2a;
+  font-weight: 600;
+}
+
+.mandi-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.mandi-panel h3 {
+  margin: 0;
+  color: #103d2d;
+  font-size: 17px;
+}
+
+.mandi-subtext {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #667168;
+}
+
+.mandi-trend-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mandi-trend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f6f0e3;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.mandi-trend-date {
+  font-weight: 700;
+  color: #103d2d;
+}
+
+.mandi-trend-val {
+  font-weight: 700;
+  color: #1b6b43;
+}
+
+.mandi-trend-range {
+  color: #5d665c;
+  font-size: 12px;
+}
+
+.mandi-bar-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mandi-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 5px;
+  color: #1b2820;
+}
+
+.mandi-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #ece5d5;
+  overflow: hidden;
+}
+
+.mandi-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #2a6f4e;
+}
+
+.mandi-table-wrap {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.mandi-table-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e9e1d1;
+}
+
+.mandi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.mandi-table th,
+.mandi-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #efe9dc;
+}
+
+.mandi-table th {
+  font-size: 12px;
+  color: #5d665c;
+  background: #faf6ed;
+}
+
+.mandi-row-source {
+  font-size: 11px;
+  color: #667168;
+  margin-top: 3px;
+}
+
+.mandi-empty {
+  padding: 20px;
+  margin: 0;
+  color: #5d665c;
+  font-size: 14px;
+}
