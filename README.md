@@ -56,3 +56,146 @@ KIG/
 │       │   └── main.py             # FastAPI application entrypoint
 │       └── .env                    # Backend environment variables
 └── .venv/                          # Python virtual environment
+```
+
+## How to Run the Project
+
+### 1. Prerequisites and `.env` Configuration
+
+Install **Python 3.12**, **Node.js 18+** with **npm**, and have a **Neon PostgreSQL** database URL ready. Use **Google Chrome** or **Microsoft Edge** for Web Speech API voice support.
+
+Create `services/api/.env` (this file is excluded from Git):
+
+```env
+DATABASE_URL=postgresql://user:password@your-neon-host.neon.tech/kig_db?sslmode=require
+JWT_SECRET_KEY=replace_with_a_strong_secret_key
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=1440
+
+# Use "console" for local terminal OTPs, or "fast2sms" for real mobile SMS delivery
+SMS_PROVIDER=console
+FAST2SMS_API_KEY=your_fast2sms_api_key
+FAST2SMS_ROUTE=q
+OTP_EXPIRY_MINUTES=5
+```
+
+### 2. First-Time Setup and Database Initialization
+
+Run these commands from the repository root in PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r services\api\requirements.txt
+
+Set-Location services\api
+$env:PYTHONPATH = "."
+@'
+import asyncio
+import app.models
+from app.database.base import Base
+from app.database import postgres as pg
+
+async def init():
+    pg.initialize_database()
+    async with pg.engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+    await pg.close_database()
+
+asyncio.run(init())
+'@ | ..\..\.venv\Scripts\python.exe -
+
+Set-Location ..\..
+Set-Location apps\web
+npm install
+Set-Location ..\..
+```
+
+### 3. Run Both Servers
+
+#### Option A: Single Terminal
+
+Start Uvicorn in a separate process, then run Vite in the foreground:
+
+```powershell
+Set-Location "C:\Users\Pavan R\OneDrive\Documents\KIG"
+Start-Process -FilePath ".\.venv\Scripts\python.exe" -ArgumentList "-m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000 --app-dir services/api" -WorkingDirectory "C:\Users\Pavan R\OneDrive\Documents\KIG"
+Set-Location apps\web
+npm run dev
+```
+
+To stop the background Uvicorn process when finished:
+
+```powershell
+Get-CimInstance Win32_Process |
+    Where-Object { $_.CommandLine -like "*uvicorn*app.main:app*8000*" } |
+    Invoke-CimMethod -MethodName Terminate
+```
+
+#### Option B: Two Terminals (Recommended for Backend Logs)
+
+In Terminal 1, start the backend (available at `http://localhost:8000`, with API docs at `/docs`):
+
+```powershell
+Set-Location "C:\Users\Pavan R\OneDrive\Documents\KIG"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000 --app-dir services/api
+```
+
+In Terminal 2, start the frontend (available at `http://localhost:5173`):
+
+```powershell
+Set-Location "C:\Users\Pavan R\OneDrive\Documents\KIG\apps\web"
+npm run dev
+```
+
+### End-to-End Walkthrough
+
+#### SMS OTP Setup
+
+- **Console mode** (`SMS_PROVIDER=console`): Read the six-digit OTP in the Uvicorn terminal output, for example `FARMER LOGIN SMS OTP phone=... otp=XXXXXX`.
+- **Fast2SMS mode** (`SMS_PROVIDER=fast2sms`, `FAST2SMS_ROUTE=q`): Complete at least a ₹100 base wallet recharge in Fast2SMS, then enable **API Access** and **Quick API Access** under **UTILITY → API Key**. For local testing, turn off API Security's IP whitelist; use appropriate IP restrictions in deployed environments. Add `FAST2SMS_API_KEY` to `services/api/.env` and restart Uvicorn.
+
+#### Farmer Login and Dashboard
+
+Open `http://localhost:5173`, select **Farmer Login**, and enter a mobile number and password. Login uses `POST /api/v1/auth/login`; verify the six-digit OTP with `POST /api/v1/auth/verify-otp`, then open `/farmer/dashboard`.
+
+#### Lands, Crops, and Documents
+
+Add land parcels through `/api/v1/farmer/lands` and Kharif/Rabi crops through `/api/v1/farmer/crops`. Land document metadata is stored in the `land_documents` table in Neon PostgreSQL, and the uploaded file is saved using its `storage_key`.
+
+#### Insurance Risk Scoring
+
+Save a draft with `PUT /api/v1/insurance/claim-draft`, then submit a claim through `/api/v1/insurance/claims` to evaluate ML fraud risk using `claim_risk_model.joblib`.
+
+#### Mandi Prices, Schemes, and Voice Assistant
+
+Search district mandi rates at `/api/v1/market-price-search`, view recommended schemes at `/api/v1/schemes/recommended`, and try the Kannada/English voice assistant at `/api/v1/assistant/query` in Chrome or Edge.
+
+#### Officer and Admin Login
+
+Officer and Admin accounts use password-only login. The two-step SMS OTP flow applies to farmer accounts. Officers and admins can review claims and risk flags.
+
+### Key API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/v1/auth/login` | Authenticates credentials and triggers a six-digit SMS OTP for farmer accounts. |
+| `POST` | `/api/v1/auth/verify-otp` | Verifies a farmer's six-digit OTP and issues a JWT access token. |
+| `GET` | `/api/v1/auth/me` | Returns the authenticated user's profile and active role. |
+| `GET` | `/api/v1/farmer/profile` | Fetches farmer profile details. |
+| `GET` | `/api/v1/farmer/lands` | Lists farmer land parcels and attached `land_documents`. |
+| `GET` | `/api/v1/farmer/crops` | Lists the farmer's registered seasonal Kharif/Rabi crops. |
+| `PUT` | `/api/v1/insurance/claim-draft` | Saves or updates an in-progress crop insurance claim draft. |
+| `GET` | `/api/v1/insurance/claims` | Lists submitted claims and ML fraud risk assessments. |
+| `GET` | `/api/v1/market-price-search` | Queries live/historical mandi prices by district and commodity. |
+| `GET` | `/api/v1/schemes/recommended` | Returns eligible government agricultural schemes. |
+| `POST` | `/api/v1/assistant/query` | Handles multilingual text/voice agricultural queries. |
+
+### Troubleshooting
+
+| Issue | Cause | Solution |
+| :--- | :--- | :--- |
+| An Application Control policy has blocked this file | Windows blocks `.exe` shims inside `.venv\Scripts` (such as `uvicorn.exe` or `alembic.exe`). | Invoke tools as Python modules, for example `.\.venv\Scripts\python.exe -m uvicorn ...`. |
+| `relation "land_documents" does not exist` | SQLAlchemy models have not yet been initialized in Neon PostgreSQL. | Run the `Base.metadata.create_all` command in Section 2. |
+| `401 Unauthorized` after code edits | Uvicorn `--reload` restarted or the JWT expired. | Log in again through the UI to issue a fresh JWT. |
+| OTP SMS not received | `SMS_PROVIDER` is still `console`, Quick API Access is off, or Uvicorn was not restarted after editing `.env`. | Set `SMS_PROVIDER=fast2sms` in `services/api/.env`, confirm Fast2SMS Quick API Access, and restart Uvicorn. |
+| Voice input button not responding | Microphone permission is blocked or the browser is unsupported. | Open `http://localhost:5173` in Chrome or Edge and allow microphone access. |
